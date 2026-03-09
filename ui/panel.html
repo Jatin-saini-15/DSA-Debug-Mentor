@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="dsa-mentor-panel" class="dsa-panel collapsed">
+    <!-- Collapsed toggle tab -->
+    <div class="panel-toggle" id="panelToggle" title="Open DSA Mentor">
+      <span class="toggle-icon">🎓</span>
+      <span class="toggle-pulse" id="togglePulse"></span>
+    </div>
+
+    <!-- Main panel content -->
+    <div class="panel-content">
+      <!-- Header -->
+      <div class="panel-header">
+        <div class="header-left">
+          <span class="header-icon">🎓</span>
+          <span class="header-title">DSA Mentor</span>
+        </div>
+        <div class="header-actions">
+          <button class="header-btn" id="minimizeBtn" title="Minimize">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="header-btn" id="closeBtn" title="Close">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Problem info bar -->
+      <div class="problem-info" id="problemInfo">
+        <div class="info-row">
+          <span class="info-title" id="problemTitle">Loading...</span>
+        </div>
+        <div class="info-stats">
+          <span class="stat" id="approachBadge">
+            <span class="stat-icon">⚡</span>
+            <span id="approachText">Detecting...</span>
+          </span>
+          <span class="stat" id="timeStat">
+            <span class="stat-icon">⏱</span>
+            <span id="timeText">0 min</span>
+          </span>
+          <span class="stat" id="runsStat">
+            <span class="stat-icon">🔁</span>
+            <span id="runsText">0 runs</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Chat messages area -->
+      <div class="chat-area" id="chatArea">
+        <div class="chat-welcome" id="welcomeMessage">
+          <div class="welcome-icon">🎓</div>
+          <p class="welcome-text">Hey! I'm your DSA mentor. I'll watch quietly and speak when I think it'll help.</p>
+          <p class="welcome-sub">Click <strong>Analyse</strong> anytime for guided hints.</p>
+          <div class="privacy-note">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M6 1L1 4v3c0 2.76 2.13 5.34 5 6 2.87-.66 5-3.24 5-6V4L6 1z" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            Your code is only sent to OpenAI. Nothing is stored externally.
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons bar -->
+      <div class="action-bar">
+        <button class="action-btn primary" id="analyseBtn" title="Analyse your code with Socratic hints">
+          <span class="btn-icon">🔍</span>
+          <span>Analyse</span>
+        </button>
+        <button class="action-btn" id="hintBtn" title="Get next hint" disabled>
+          <span class="btn-icon">💡</span>
+          <span>Next Hint</span>
+        </button>
+        <button class="action-btn" id="approachesBtn" title="View approach comparison">
+          <span class="btn-icon">📊</span>
+          <span>Approaches</span>
+        </button>
+        <button class="action-btn" id="settingsBtn" title="Settings">
+          <span class="btn-icon">⚙️</span>
+        </button>
+      </div>
+
+      <!-- Solution button (hidden by default) -->
+      <div class="solution-bar" id="solutionBar" style="display: none;">
+        <button class="action-btn solution-btn" id="solutionBtn">
+          <span class="btn-icon">🔓</span>
+          <span>Show Solution</span>
+        </button>
+      </div>
+
+      <!-- Solution confirmation modal -->
+      <div class="modal-overlay" id="solutionModal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-icon">🤔</div>
+          <p class="modal-text">Are you sure? You've genuinely tried and want to see the solution?</p>
+          <p class="modal-sub">Learning happens most in the struggle. But if you're ready, I'll explain it thoroughly.</p>
+          <div class="modal-actions">
+            <button class="modal-btn cancel" id="solutionCancel">Keep Trying</button>
+            <button class="modal-btn confirm" id="solutionConfirm">I've genuinely tried. Show me.</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Onboarding overlay -->
+      <div class="onboarding-overlay" id="onboardingOverlay" style="display: none;">
+        <div class="onboarding-content">
+          <div class="onboarding-step" id="onboardStep1">
+            <div class="onboard-icon">🔑</div>
+            <h3>Set up your API Key</h3>
+            <p>Enter your OpenAI API key to enable AI-powered mentoring.</p>
+            <input type="password" id="onboardApiKey" placeholder="sk-..." class="onboard-input" autocomplete="off" spellcheck="false">
+            <button class="onboard-btn" id="onboardSaveKey">Save & Continue</button>
+            <p class="onboard-note">Your key is stored locally and only used for OpenAI calls.</p>
+          </div>
+          <div class="onboarding-step" id="onboardStep2" style="display: none;">
+            <div class="onboard-icon">🎯</div>
+            <h3>How I Work</h3>
+            <ul class="onboard-list">
+              <li>👀 I watch your code silently</li>
+              <li>💬 I speak when I think it'll help</li>
+              <li>🧠 I guide with questions, not answers</li>
+              <li>📊 I detect your approach automatically</li>
+            </ul>
+            <button class="onboard-btn" id="onboardNext2">Got it!</button>
+          </div>
+          <div class="onboarding-step" id="onboardStep3" style="display: none;">
+            <div class="onboard-icon">🚀</div>
+            <h3>Ready to Go!</h3>
+            <p>I'll watch quietly and speak when I think it'll help. Start solving!</p>
+            <button class="onboard-btn" id="onboardFinish">Let's Begin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

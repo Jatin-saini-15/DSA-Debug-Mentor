@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "DSA Debug Mentor",
+  "version": "1.0.0",
+  "description": "AI-powered personal mentor that watches you solve LeetCode problems and guides with Socratic hints — like a senior engineer sitting next to you.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": [
+        "utils/debounce.js",
+        "utils/storage.js",
+        "utils/leetcodeParser.js",
+        "sessionTracker.js",
+        "approachDetector.js",
+        "hintEngine.js",
+        "monitor.js",
+        "ui/panel.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/panel.html",
+        "ui/panel.css",
+        "icons/*"
+      ],
+      "matches": ["https://leetcode.com/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "DSA Debug Mentor"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

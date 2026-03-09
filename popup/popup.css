@@ -1,0 +1,322 @@
+/* ============================================================
+   DSA Debug Mentor — Popup Styles
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0f0;
+  width: 380px;
+  min-height: 520px;
+}
+
+.popup-container {
+  padding: 0;
+}
+
+/* ========== Header ========== */
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  background: linear-gradient(135deg, #1e1e36, #252542);
+  border-bottom: 1px solid #2d2d44;
+}
+
+.popup-logo {
+  font-size: 32px;
+}
+
+.popup-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+/* ========== Status Bar ========== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid #2d2d44;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #666;
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background: #4caf50;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+}
+
+.status-dot.error {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.status-text {
+  color: #9898b8;
+}
+
+/* ========== Sections ========== */
+.section {
+  padding: 18px 20px;
+  border-bottom: 1px solid #2d2d44;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFA116;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+}
+
+/* ========== Input Group ========== */
+.input-group {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.text-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: #12121e;
+  border: 1px solid #3a3a55;
+  border-radius: 8px;
+  color: #e0e0f0;
+  font-size: 13px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.text-input:focus {
+  border-color: #FFA116;
+  box-shadow: 0 0 0 3px rgba(255, 161, 22, 0.1);
+}
+
+.text-input::placeholder {
+  color: #5a5a78;
+}
+
+.toggle-vis-btn {
+  width: 40px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #3a3a55;
+  border-radius: 8px;
+  color: #8888a8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.toggle-vis-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #c0c0d8;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, rgba(255, 161, 22, 0.15), rgba(255, 161, 22, 0.08));
+  border: 1px solid rgba(255, 161, 22, 0.3);
+  border-radius: 8px;
+  color: #FFA116;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 8px;
+}
+
+.save-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 161, 22, 0.25), rgba(255, 161, 22, 0.12));
+  box-shadow: 0 0 16px rgba(255, 161, 22, 0.1);
+}
+
+.save-btn.saved {
+  background: rgba(76, 175, 80, 0.12);
+  border-color: rgba(76, 175, 80, 0.3);
+  color: #4caf50;
+}
+
+.help-text {
+  font-size: 11px;
+  color: #6a6a88;
+  line-height: 1.5;
+}
+
+/* ========== Setting Rows ========== */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.setting-label {
+  font-size: 13px;
+  color: #c0c0d8;
+  font-weight: 500;
+}
+
+.select-input {
+  padding: 7px 12px;
+  background: #12121e;
+  border: 1px solid #3a3a55;
+  border-radius: 8px;
+  color: #e0e0f0;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+  max-width: 180px;
+}
+
+.select-input:focus {
+  border-color: #FFA116;
+}
+
+/* ========== Toggle Switch ========== */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #2d2d44;
+  border-radius: 24px;
+  transition: all 0.3s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #8888a8;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: rgba(255, 161, 22, 0.3);
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+  background: #FFA116;
+}
+
+/* ========== Stats Grid ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #2d2d44;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFA116;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #8888a8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ========== Footer ========== */
+.popup-footer {
+  padding: 14px 20px;
+  text-align: center;
+}
+
+.popup-footer p {
+  font-size: 11px;
+  color: #5a5a78;
+  line-height: 1.5;
+}
+
+/* ========== Toast Notification ========== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: #252542;
+  border: 1px solid #3a3a55;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: #e0e0f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+  border-color: rgba(76, 175, 80, 0.3);
+  color: #4caf50;
+}
+
+.toast.error {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
